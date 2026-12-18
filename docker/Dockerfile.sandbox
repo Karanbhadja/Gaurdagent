@@ -1,0 +1,11 @@
+# Hardened ephemeral sandbox Dockerfile for GuardAgent
+FROM python:3.10-alpine
+
+# Create non-privileged user and restricted execution workspace
+RUN addgroup -S sandboxgroup && adduser -S sandboxuser -G sandboxgroup
+
+USER sandboxuser
+WORKDIR /home/sandboxuser
+
+# Ephemeral runtime entrypoint
+ENTRYPOINT ["python"]
